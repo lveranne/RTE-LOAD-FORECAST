@@ -5,28 +5,35 @@ import requests
 RAW_PATH = Path("data/raw/eco2mix_meteo_snapshot.csv")
 
 
-def fetch_rte_eco2mix(limit: int = 100) -> pd.DataFrame:
-    """Fetch recent RTE éCO2mix national real-time records from ODRÉ API."""
+def fetch_rte_eco2mix(max_records: int = 4500) -> pd.DataFrame:
+    """Fetch recent RTE éCO2mix national real-time records using pagination."""
     url = (
         "https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/"
         "eco2mix-national-tr/records"
     )
-    params = {
-        "select": "date_heure,consommation,prevision_j1,prevision_j",
-        "where": "consommation IS NOT NULL",
-        "order_by": "date_heure DESC",
-        "limit": limit,
-    }
-    resp = requests.get(url, params=params, timeout=30)
-    resp.raise_for_status()
-    records = resp.json().get("results", [])
-    df = pd.DataFrame(records)
+    all_records = []
+    batch_size = 100
+    for offset in range(0, max_records, batch_size):
+        params = {
+            "select": "date_heure,consommation,prevision_j1,prevision_j",
+            "where": "consommation IS NOT NULL",
+            "order_by": "date_heure DESC",
+            "limit": batch_size,
+            "offset": offset,
+        }
+        resp = requests.get(url, params=params, timeout=30)
+        resp.raise_for_status()
+        batch = resp.json().get("results", [])
+        if not batch:
+            break
+        all_records.extend(batch)
+
+    df = pd.DataFrame(all_records)
     df["date_heure"] = (
         pd.to_datetime(df["date_heure"], utc=True)
         .dt.tz_convert("Europe/Paris")
         .dt.floor("h")
     )
-    # Resample 15-min readings to hourly average
     hourly = (
         df.groupby("date_heure", as_index=False)[
             ["consommation", "prevision_j1", "prevision_j"]
@@ -69,8 +76,8 @@ def fetch_french_holidays(year: int) -> set[str]:
     return set(resp.json().keys())
 
 
-def build_snapshot(output_path: Path = RAW_PATH, limit: int = 100) -> Path:
-    rte_df = fetch_rte_eco2mix(limit=limit)
+def build_snapshot(output_path: Path = RAW_PATH, max_records: int = 4500) -> Path:
+    rte_df = fetch_rte_eco2mix(max_records=max_records)
     start_date = rte_df["date_heure"].min().strftime("%Y-%m-%d")
     end_date = rte_df["date_heure"].max().strftime("%Y-%m-%d")
 
