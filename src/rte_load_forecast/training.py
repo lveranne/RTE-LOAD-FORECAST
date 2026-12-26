@@ -1,7 +1,7 @@
-from datetime import datetime, timezone
 import json
-from pathlib import Path
 import time
+from datetime import datetime, timezone
+from pathlib import Path
 
 import joblib
 import pandas as pd
@@ -33,7 +33,9 @@ def prepare_features(df: pd.DataFrame) -> pd.DataFrame:
     df["hour"] = df["date_heure"].dt.hour
     df["is_holiday"] = df["is_holiday"].astype(str)
     df["day_of_week"] = df["day_of_week"].astype(str)
-    return df.dropna(subset=[TARGET_COL, "consommation_lag_24h", "consommation_lag_168h"])
+    return df.dropna(
+        subset=[TARGET_COL, "consommation_lag_24h", "consommation_lag_168h"]
+    )
 
 
 def chronological_split(df: pd.DataFrame):
@@ -67,19 +69,25 @@ def run_training(source_path: Path = RAW_PATH) -> dict:
     results = []
 
     # Baseline 1: Naive seasonal lag (t - 168h)
-    results.append({
-        "model": "baseline_lag_168h",
-        "fit_seconds": 0.0,
-        **evaluate_predictions(y_valid, valid_df["consommation_lag_168h"], hours_valid),
-    })
+    results.append(
+        {
+            "model": "baseline_lag_168h",
+            "fit_seconds": 0.0,
+            **evaluate_predictions(
+                y_valid, valid_df["consommation_lag_168h"], hours_valid
+            ),
+        }
+    )
 
     # Baseline 2: Official RTE day-ahead forecast (prevision_j1)
     if valid_df["prevision_j1"].notna().all():
-        results.append({
-            "model": "baseline_rte_prevision_j1",
-            "fit_seconds": 0.0,
-            **evaluate_predictions(y_valid, valid_df["prevision_j1"], hours_valid),
-        })
+        results.append(
+            {
+                "model": "baseline_rte_prevision_j1",
+                "fit_seconds": 0.0,
+                **evaluate_predictions(y_valid, valid_df["prevision_j1"], hours_valid),
+            }
+        )
 
     # Candidate regressors
     candidates = {

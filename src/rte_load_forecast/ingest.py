@@ -1,4 +1,5 @@
 from pathlib import Path
+
 import pandas as pd
 import requests
 
@@ -89,7 +90,11 @@ def build_snapshot(output_path: Path = RAW_PATH, max_records: int = 4500) -> Pat
 
     merged = pd.merge(rte_df, meteo_df, on="date_heure", how="inner")
     merged["is_holiday"] = (
-        merged["date_heure"].dt.strftime("%Y-%m-%d").isin(holidays).astype(int).astype(str)
+        merged["date_heure"]
+        .dt.strftime("%Y-%m-%d")
+        .isin(holidays)
+        .astype(int)
+        .astype(str)
     )
     merged["day_of_week"] = merged["date_heure"].dt.day_of_week.astype(str)
 

@@ -1,9 +1,9 @@
-from datetime import datetime, timezone
 import hashlib
 import importlib.metadata
 import json
-from pathlib import Path
 import sys
+from datetime import datetime, timezone
+from pathlib import Path
 
 import pandas as pd
 
@@ -29,9 +29,7 @@ def inspect_dataset(
     whitespace_counts = {}
     for col in df.columns:
         as_str = df[col].astype("string")
-        whitespace_counts[col] = int(
-            (as_str.notna() & as_str.str.strip().eq("")).sum()
-        )
+        whitespace_counts[col] = int((as_str.notna() & as_str.str.strip().eq("")).sum())
 
     target_stats = {}
     if "consommation" in df.columns:
