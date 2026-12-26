@@ -1,9 +1,9 @@
 {
-  "generated_at_utc": "2026-12-26T20:00:23.905675+00:00",
+  "generated_at_utc": "2026-12-26T20:20:09.095606+00:00",
   "source": {
     "path": "data\\raw\\eco2mix_meteo_snapshot.csv",
-    "sha256": "822d779e64724f767bac2b0e10b81b2f2ff294aab1c70b084cb9a7eb7cd2c7ba",
-    "size_bytes": 2138
+    "sha256": "227a253e21fac830eb2766bd164d61c3601a2f5ebf5cbd26422e454968cc70f7",
+    "size_bytes": 2171
   },
   "environment": {
     "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
@@ -29,8 +29,8 @@
   },
   "duplicate_timestamps": 0,
   "date_range": {
-    "min": "2026-12-25 19:00:00+01:00",
-    "max": "2026-12-26 20:00:00+01:00"
+    "min": "2026-12-25 20:00:00+01:00",
+    "max": "2026-12-26 21:00:00+01:00"
   },
   "missing_values_na": {
     "date_heure": 0,
@@ -62,7 +62,7 @@
     "count": 26,
     "min": 44298.75,
     "max": 58458.75,
-    "mean": 52025.278846153844,
-    "median": 52408.875
+    "mean": 52119.407051282054,
+    "median": 52369.54166666667
   }
 }
