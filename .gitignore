@@ -1,0 +1,25 @@
+# Environments & caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+
+# Secrets
+.env
+*.pem
+
+# Local data & model artifacts (keep raw data out of Git)
+data/raw/*
+data/interim/*
+data/processed/*
+!data/raw/.gitkeep
+artifacts/serving/*.joblib
+
+# MLflow local tracking (TP03)
+mlflow.db
+mlflow.db-*
+mlartifacts/
+mlruns/
