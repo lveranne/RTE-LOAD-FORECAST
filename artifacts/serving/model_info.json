@@ -1,0 +1,30 @@
+{
+  "selected_model": "random_forest_depth12",
+  "selection_metric": "val_wape",
+  "selected_metrics": {
+    "model": "random_forest_depth12",
+    "fit_seconds": 0.1531,
+    "val_wape": 0.043175892606500184,
+    "val_peak_hour_mae_mw": 2017.5786039042443,
+    "val_imbalance_cost_eur": 121894.18420075871
+  },
+  "features": [
+    "temperature_2m",
+    "wind_speed_100m",
+    "shortwave_radiation",
+    "cloud_cover",
+    "relative_humidity_2m",
+    "consommation_lag_24h",
+    "consommation_lag_168h",
+    "is_holiday",
+    "day_of_week"
+  ],
+  "target": "consommation",
+  "source_sha256": "2c0d5d6b6cfbbc46b5ab1ad6f17b82ae3548bab70a4d3c34a8e0925c5e6ff61d",
+  "split_sizes": {
+    "train": 574,
+    "validation": 192,
+    "test_reserved": 192
+  },
+  "trained_at_utc": "2026-12-26T20:41:27.459829+00:00"
+}
